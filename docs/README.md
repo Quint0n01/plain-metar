@@ -63,8 +63,8 @@ Here are the things you'll learn about in this course:
 | 1 | [Setup](01-setup.md) | A new app with Cache Components, `noUncheckedIndexedAccess`, Vitest from the start, checks on GitHub, the first function of the decoder |
 | 2 | [The Decoder](02-the-decoder.md) | Regular expressions, the two zeros of JavaScript, discriminated unions, a `switch` that the compiler guards, saying "I don't know" |
 | 3 | [Live Data](03-live-data.md) | Fetching on the server, Zod for data from outside, results with a `status`, your own `cacheLife` times, testing without a network |
-| 4 | The Pages *(next)* | A page per airport, a search box, checking what visitors type, loading and errors |
-| 5 | Launch *(planned)* | Browser tests, a README with a picture, a licence, Vercel, a card on your portfolio |
+| 4 | [The Pages](04-the-pages.md) | A dynamic route for every airport, pages made on demand, `proxy.ts` as a signpost, a search box with a Server Action, 404, loading and errors |
+| 5 | Launch *(next)* | Browser tests, a README with a picture, a licence, Vercel, a card on your portfolio |
 
 ## Decisions log
 
@@ -81,6 +81,9 @@ Here are the things you'll learn about in this course:
 | Freshness | `cacheLife({ revalidate: 60, expire: 300 })` | Nobody gets a copy that we fetched more than 5 minutes ago. The ready-made profiles allow an hour or more |
 | When the service is slow | Give up after 3 seconds, and ask once more | It usually answers within a second, but sometimes not at all. More tries would only add to its trouble |
 | When the service fails | `unknown` and `unavailable` are different results, and neither stops the build | A visitor knows if trying again helps, and somebody else's problem doesn't block a merge |
+| Airport pages | Six popular ones during the build, the rest at the first visit | There are thousands, and nobody needs them all |
+| Airport codes | One rule, `parseStation`, for the address, the proxy and the search box | Nobody has to use the search box, so every way in needs the check |
+| Small letters | `proxy.ts` redirects `/faor` to `/FAOR` | A redirect inside the page is saved with the page, and on Windows both names are the same file: an endless loop |
 | Testing | Vitest in `tests/unit`, with a fake `fetch` | Fast, and it never depends on the weather service |
 | Formatting | Prettier with the Tailwind plugin, LF line endings | The same as the portfolio |
 | Warning | "Not for flight planning" in the layout | It's on every page, including the ones that don't exist yet |
