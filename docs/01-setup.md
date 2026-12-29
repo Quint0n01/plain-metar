@@ -23,7 +23,7 @@ Here are the topics we'll cover:
 node -v
 ```
 ```powershell
-pnpm.cmd -v
+pnpm -v
 ```
 
 Node should start with `24`. Any pnpm from version 12 is fine.
@@ -39,7 +39,7 @@ This file is already in `C:\Dev\web\plain-metar\docs`. `create-next-app` allows 
 cd C:\Dev\web\plain-metar
 ```
 ```powershell
-pnpm.cmd create next-app@latest . --ts --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-pnpm --no-react-compiler --cache-components --agents-md
+pnpm create next-app@latest . --ts --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-pnpm --no-react-compiler --cache-components --agents-md
 ```
 
 You know most of these flags from your portfolio. One is different:
@@ -82,7 +82,7 @@ git switch -c chapter-01-setup
 
 **Terminal**
 ```powershell
-pnpm.cmd add -D vitest prettier prettier-plugin-tailwindcss @types/node@24
+pnpm add -D vitest prettier prettier-plugin-tailwindcss @types/node@24
 ```
 
 These four files are small, and you've seen them all before:
@@ -285,7 +285,7 @@ describe("splitReport", () => {
 
 **Terminal**
 ```powershell
-pnpm.cmd test
+pnpm test
 ```
 
 It fails, because `split-report` doesn't exist yet. That's what you want to see: a test that can't fail proves nothing. Leave it running, and write the function:
@@ -351,7 +351,7 @@ export default function Home() {
 
 **Terminal**
 ```powershell
-pnpm.cmd dev
+pnpm dev
 ```
 
 You should see the eight groups, each in its own box, and the warning at the bottom.
@@ -502,19 +502,19 @@ Format everything once, and run the checks that GitHub will run:
 
 **Terminal**
 ```powershell
-pnpm.cmd format
+pnpm format
 ```
 ```powershell
-pnpm.cmd lint
+pnpm lint
 ```
 ```powershell
-pnpm.cmd typecheck
+pnpm typecheck
 ```
 ```powershell
-pnpm.cmd test run
+pnpm test run
 ```
 ```powershell
-pnpm.cmd build
+pnpm build
 ```
 
 Before moving on, make sure that:
