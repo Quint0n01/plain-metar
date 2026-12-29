@@ -1,0 +1,93 @@
+# Learn Next.js by Building Plain METAR
+
+Airports publish their weather as one cryptic line, called a METAR. In this course you build a site that turns that line into words, with **Next.js 16** and TypeScript, from an empty folder to a live site.
+
+It's the second course. The first one built a portfolio, and this one uses what you learned there. New here is the **decoder**: a piece of plain TypeScript that you design, test and could publish on its own.
+
+> **Not for flight planning.** This is a project to learn from, and not an official source of weather information.
+
+## What we'll be building
+
+You open `/FAOR`, and see the latest report from Johannesburg with its meaning next to it:
+
+| Group | Meaning |
+|---|---|
+| `291600Z` | Reported on day 29 at 16:00 UTC |
+| `31009KT` | Wind from the north-west (310°) at 9 knots |
+| `23/17` | 23 °C, with a dew point of 17 °C |
+| `Q1024` | Pressure of 1024 hPa |
+
+- **A decoder** for time, wind, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
+- **Live reports** from airports all over the world, fetched on the server
+- **A page per airport**, and a search box to find it
+
+**Not in the first version:** clouds, visibility, forecasts, a package on npm, a database or accounts.
+
+## Overview
+
+Here are the things you'll learn about in this course:
+
+- **Test-driven development:** How to write the tests first, and let them guide the code.
+- **Parsing:** How to read text with regular expressions, and what to do with text you don't recognise.
+- **Types that help you:** How to use discriminated unions, and let the compiler find what you forgot.
+- **Data from outside:** How to check what a service sends you, and what to do when it's down.
+- **Caching:** How to choose cache times for something that gets old quickly.
+- **Dynamic routes:** How to build a page for every airport, and handle addresses that don't exist.
+- **Shipping:** How to test in a real browser, write a README, and put the site online.
+
+## System requirements
+
+- Node.js 24
+- pnpm 12 or later
+- Git, and a GitHub account (repo: `Quint0n01/plain-metar`)
+
+## How each chapter works
+
+1. **In this chapter…** lists the topics.
+2. **Explanations first, then code.** Every code block has its file path above it. **(part)** means that you only change that piece of the file.
+3. **Practice** is your turn. Try it before you open **Reveal the solution**.
+4. **Quiz** is a quick check, with the answers folded away.
+5. **Checkpoint** lists what should be working, with the number of tests. Count them: a test that never runs looks the same as a test that passes.
+6. **What's next** and **Recommended reading** close the chapter.
+
+**Rules of the road**
+
+- **You type the code.** That's how it sticks.
+- **One branch per chapter, one PR per chapter.** Name branches `chapter-NN-short-name`, and merge when the checkpoint passes.
+- **When you finish a chapter, say "Chapter N done".** Then comes a review, and the next chapter. Chapters are written one at a time on purpose, and tested in a separate copy first.
+
+## Chapters
+
+| # | Chapter | You'll learn |
+|---|---------|--------------|
+| 1 | [Setup](01-setup.md) | A new app with Cache Components, `noUncheckedIndexedAccess`, Vitest from the start, checks on GitHub, the first function of the decoder |
+| 2 | [The Decoder](02-the-decoder.md) | Regular expressions, the two zeros of JavaScript, discriminated unions, a `switch` that the compiler guards, saying "I don't know" |
+| 3 | [Live Data](03-live-data.md) | Fetching on the server, Zod for data from outside, results with a `status`, your own `cacheLife` times, testing without a network |
+| 4 | The Pages *(next)* | A page per airport, a search box, checking what visitors type, loading and errors |
+| 5 | Launch *(planned)* | Browser tests, a README with a picture, a licence, Vercel, a card on your portfolio |
+
+## Decisions log
+
+| Decision | Choice | Why |
+|----------|--------|-----|
+| Framework | Next.js 16, App Router, Cache Components on from the start | The weather service can't be called from a browser, so we need a server. Every part of a page gets a freshness that we chose |
+| The decoder | Plain TypeScript in `metar/`, with no imports from Next.js or React | Easy to test, and it can become a package later without taking it apart |
+| Unknown groups | `null` in the data, and "Not decoded yet" on the page | A missing piece is annoying, but a wrong wind is worse. Nothing of a report is hidden |
+| Decoded groups | A discriminated union on `kind`, and a `switch` without a `default` | Add a kind, and the compiler shows what else has to change |
+| Units | The decoder keeps the unit of the report (knots or m/s, hPa or inHg) | It says what's in the report. Converting is a choice of the page |
+| After `TEMPO`, `BECMG` and `RMK` | Stop decoding | From there, it isn't about the weather right now |
+| Indexes | `noUncheckedIndexedAccess` | You never know how many groups a report has |
+| Source of the reports | `aviationweather.gov`, without a key | Public, worldwide, and it gives the original text. At most 100 requests per minute |
+| Freshness | `cacheLife({ revalidate: 60, expire: 300 })` | Nobody gets a copy that we fetched more than 5 minutes ago. The ready-made profiles allow an hour or more |
+| When the service is slow | Give up after 3 seconds, and ask once more | It usually answers within a second, but sometimes not at all. More tries would only add to its trouble |
+| When the service fails | `unknown` and `unavailable` are different results, and neither stops the build | A visitor knows if trying again helps, and somebody else's problem doesn't block a merge |
+| Testing | Vitest in `tests/unit`, with a fake `fetch` | Fast, and it never depends on the weather service |
+| Formatting | Prettier with the Tailwind plugin, LF line endings | The same as the portfolio |
+| Warning | "Not for flight planning" in the layout | It's on every page, including the ones that don't exist yet |
+
+## Reference
+
+| Page | What's in it |
+|------|--------------|
+| [Data API](https://aviationweather.gov/data/api/) | The documentation of the weather service |
+| [METAR on Wikipedia](https://en.wikipedia.org/wiki/METAR) | What the groups mean, with examples |
