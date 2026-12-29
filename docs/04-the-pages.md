@@ -299,6 +299,8 @@ curl.exe -sI http://localhost:3000/FAOR
 
 Look for `Cache-Control: s-maxage=60, stale-while-revalidate=240`. That's your 1 minute, and 60 + 240 is your 5 minutes. The table only leaves it out. When you're not sure what a cache does, ask the server.
 
+> **Added later:** this is right on your own computer, but Vercel does it differently. In [Chapter 5, Step 8](05-launch.md) you'll take the weather out of the saved page. After that, `/ZZZZ` always says `200`, with `noindex`.
+
 ## Step 5: Small letters
 
 Open http://localhost:3000/egll. It says that nothing was found, because `egll` isn't `EGLL`. People will type it like that, so send them to the right address.
