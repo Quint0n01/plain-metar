@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getReport } from "@/app/lib/weather";
 import { decodeReport } from "@/metar/decode-report";
 import { describeDecoded } from "@/metar/describe";
 
 export async function Report({ station }: { station: string }) {
+  // Ask at every visit. A saved page could show old weather.
+  await connection();
   const result = await getReport(station);
 
   if (result.status === "unknown") notFound();
