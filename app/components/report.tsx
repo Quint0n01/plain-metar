@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getReport } from "@/app/lib/weather";
 import { decodeReport } from "@/metar/decode-report";
 import { describeDecoded } from "@/metar/describe";
@@ -5,14 +6,14 @@ import { describeDecoded } from "@/metar/describe";
 export async function Report({ station }: { station: string }) {
   const result = await getReport(station);
 
-  if (result.status !== "found") {
+  if (result.status === "unknown") notFound();
+
+  if (result.status === "unavailable") {
     return (
       <section className="flex flex-col gap-2">
-        <h2 className="text-2xl font-semibold">{station}</h2>
+        <h1 className="text-4xl font-bold tracking-tight">{station}</h1>
         <p>
-          {result.status === "unknown"
-            ? "There's no recent report for this airport."
-            : "The weather service doesn't answer. Please try again in a minute."}
+          The weather service doesn&apos;t answer. Please try again in a minute.
         </p>
       </section>
     );
@@ -22,12 +23,12 @@ export async function Report({ station }: { station: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-2xl font-semibold">
+      <h1 className="text-4xl font-bold tracking-tight">
         {station}{" "}
-        <span className="block text-base font-normal text-foreground/70">
+        <span className="block text-base font-normal tracking-normal text-foreground/70">
           {result.name}
         </span>
-      </h2>
+      </h1>
       <p className="font-mono text-sm">{result.report}</p>
       <dl className="divide-y divide-current/15 border-y border-current/15">
         {groups.map(({ group, decoded }, index) => (
