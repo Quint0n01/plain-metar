@@ -2,6 +2,10 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { z } from "zod";
 
+// The browser tests use their own weather service.
+const serviceUrl =
+  process.env.WEATHER_URL ?? "https://aviationweather.gov/api/data/metar";
+
 const responseSchema = z.array(
   z.object({
     rawOb: z.string().min(1),
@@ -39,7 +43,7 @@ export async function getReport(station: string): Promise<ReportResult> {
 function askService(station: string): Promise<Response> {
   const query = new URLSearchParams({ ids: station, format: "json" });
 
-  return fetch(`https://aviationweather.gov/api/data/metar?${query}`, {
+  return fetch(`${serviceUrl}?${query}`, {
     headers: { "User-Agent": "plain-metar" },
     signal: AbortSignal.timeout(3000),
   });

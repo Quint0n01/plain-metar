@@ -64,7 +64,7 @@ Here are the things you'll learn about in this course:
 | 2 | [The Decoder](02-the-decoder.md) | Regular expressions, the two zeros of JavaScript, discriminated unions, a `switch` that the compiler guards, saying "I don't know" |
 | 3 | [Live Data](03-live-data.md) | Fetching on the server, Zod for data from outside, results with a `status`, your own `cacheLife` times, testing without a network |
 | 4 | [The Pages](04-the-pages.md) | A dynamic route for every airport, pages made on demand, `proxy.ts` as a signpost, a search box with a Server Action, 404, loading and errors |
-| 5 | Launch *(next)* | Browser tests, a README with a picture, a licence, Vercel, a card on your portfolio |
+| 5 | [Launch](05-launch.md) | Browser tests with a fake weather service, accessibility, a README and a licence, Vercel, a limit per visitor, a card on your portfolio |
 
 ## Decisions log
 
@@ -85,6 +85,8 @@ Here are the things you'll learn about in this course:
 | Airport codes | One rule, `parseStation`, for the address, the proxy and the search box | Nobody has to use the search box, so every way in needs the check |
 | Small letters | `proxy.ts` redirects `/faor` to `/FAOR` | A redirect inside the page is saved with the page, and on Windows both names are the same file: an endless loop |
 | Testing | Vitest in `tests/unit`, with a fake `fetch` | Fast, and it never depends on the weather service |
+| Browser tests | Playwright, with a small fake weather service on port 3101 | The real weather changes every hour, and you can't ask the real service to break |
+| Limit per visitor | One rule in Vercel's firewall: 60 requests per minute | Nobody can go through all airport codes and get us blocked. It needs no code or database |
 | Formatting | Prettier with the Tailwind plugin, LF line endings | The same as the portfolio |
 | Warning | "Not for flight planning" in the layout | It's on every page, including the ones that don't exist yet |
 
