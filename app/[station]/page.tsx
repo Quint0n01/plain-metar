@@ -5,6 +5,9 @@ import { Report } from "@/app/components/report";
 import { popularStations } from "@/app/lib/stations";
 import { parseStation } from "@/metar/parse-station";
 
+// Wait for the complete page. Otherwise Vercel never refreshes it.
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return popularStations.map(({ code }) => ({ station: code }));
 }

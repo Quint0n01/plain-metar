@@ -571,7 +571,6 @@ The third one is the most important. A weather site that stops refreshing looks 
 
 Your repository is still private. Before you change that:
 
-- **Your contracts.** Some have rules about software that you make in your own time, or about work that's close to what you did for them. Read that first
 - **The history.** Everything you ever committed becomes public, also what you've deleted since. There are no secrets in this project, and all commits have your GitHub address
 - **The chapters** in `docs` become public as well. I think that's a plus: they show how you work
 
