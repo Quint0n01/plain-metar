@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Report } from "@/app/components/report";
 import { popularStations } from "@/app/lib/stations";
 import { parseStation } from "@/metar/parse-station";
-
-// Wait for the complete page. Otherwise Vercel never refreshes it.
-export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return popularStations.map(({ code }) => ({ station: code }));
@@ -28,7 +26,9 @@ export default async function StationPage({ params }: PageProps<"/[station]">) {
       <Link href="/" className="underline underline-offset-4">
         Search another airport
       </Link>
-      <Report station={station} />
+      <Suspense fallback={<p role="status">Asking for the latest report…</p>}>
+        <Report station={station} />
+      </Suspense>
     </main>
   );
 }
