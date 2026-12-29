@@ -158,6 +158,8 @@ Imagine a quiet site, with a visitor at 9:00 and the next at 9:50. With `"minute
 
 With `expire: 300`, nobody gets a copy that we fetched more than five minutes ago. The price is that the first visitor after a quiet time waits a moment.
 
+> **Added later:** that's true for the *report*, but on Vercel it turned out not to be true for a *page* with the report in it. You'll find out, and solve it, in [Chapter 5, Step 8](05-launch.md).
+
 > **Why not even shorter?** Below 5 minutes, Next.js no longer puts the result in the prerendered page. Then every visit has to wait for it. 300 seconds is exactly on the edge.
 
 An airport usually sends a report every 30 or 60 minutes, so the *report* can still be older than that. That's why the time of the report is on the page.

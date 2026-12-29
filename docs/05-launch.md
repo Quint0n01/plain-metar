@@ -131,6 +131,8 @@ Node 24 runs TypeScript files directly, so it needs no extra tools. The `m` in `
 
 ## Step 3: The browser tests
 
+Stop `pnpm dev` first. Next.js can work together with Playwright, so pnpm puts it in a new folder, and a running dev server gets confused by that.
+
 **Terminal**
 ```powershell
 pnpm add -D @playwright/test @axe-core/playwright
@@ -537,7 +539,7 @@ Your portfolio and your email aren't touched, because this is a new name.
 
 In Chapter 4 we left one question open: somebody could try all airport codes, one after the other. On the free plan, Vercel has [one rate limiting rule per project](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting):
 
-1. Open **Firewall → Configure → New Rule**, and name it `Limit per visitor`
+1. Open **Firewall → Add New**, choose a rule, and name it `Limit per visitor`
 2. **If** the **Request Path** does **not** start with `/_next`
 3. **Then** choose **Rate Limit**: a **Time Window** of 60 seconds, a **Request Limit** of 60, and the key **IP**
 4. Leave the action on **Too Many Requests (429)**
@@ -560,12 +562,52 @@ curl.exe -sI https://metar.quintonvanvuuren.co.za/egll
 |---|---|
 | `/egll` | `307`, and `location: /EGLL` |
 | `/FAOR` | The same report as on [aviationweather.gov](https://aviationweather.gov/data/metar/?ids=FAOR) |
-| `/FAOR` again, after an hour or more | A newer time. Then you know that the page doesn't get stuck |
-| `/ENGM`, twice | The second time is faster |
+| `/FAOR` and `/ENGM` again, after an hour or more | A newer time. Then you know that the page doesn't get stuck |
 | `/ZZZZ` | "No report found" |
 | The **Logs** in Vercel | No long list of "Couldn't load the report" |
 
 The third one is the most important. A weather site that stops refreshing looks fine, and is wrong.
+
+### It got stuck
+
+That check found two mistakes in my design. All tests passed, and on our own computers everything was right:
+
+- **Oslo never refreshed.** Vercel kept the copy from the first visit. After 37 minutes it was still there
+- **New York started with an old report.** After a quiet time, the first visitor got the copy from the build. After a quiet week, that could be a week old
+
+Both have the same cause: the weather was saved **in the page**, and somebody else's computer decides how long a page is kept. So take it out. The page asks at every visit, and only the report is kept for a moment, by your own `getReport`.
+
+Next.js puts everything in the saved page that it can know in advance. `connection()` says: wait here for a real visitor.
+
+**/app/components/report.tsx** (part)
+```tsx
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+```
+
+```tsx
+export async function Report({ station }: { station: string }) {
+  // Ask at every visit. A saved page could show old weather.
+  await connection();
+  const result = await getReport(station);
+```
+
+`<Suspense>` shows something in the meantime. The rest of the page is still ready in advance:
+
+**/app/[station]/page.tsx** (part)
+```tsx
+import { Suspense } from "react";
+```
+
+```tsx
+      <Suspense fallback={<p role="status">Asking for the latest report…</p>}>
+        <Report station={station} />
+      </Suspense>
+```
+
+The price: you see that text more often, and an unknown airport always has status `200`, because the page is already on its way when we find out.
+
+> **The lesson:** tests on your own computer can't tell you how somebody else's computer saves things. Measure it where your visitors are.
 
 ## Step 9: Open it up
 

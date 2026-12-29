@@ -78,10 +78,11 @@ Here are the things you'll learn about in this course:
 | After `TEMPO`, `BECMG` and `RMK` | Stop decoding | From there, it isn't about the weather right now |
 | Indexes | `noUncheckedIndexedAccess` | You never know how many groups a report has |
 | Source of the reports | `aviationweather.gov`, without a key | Public, worldwide, and it gives the original text. At most 100 requests per minute |
-| Freshness | `cacheLife({ revalidate: 60, expire: 300 })` | Nobody gets a copy that we fetched more than 5 minutes ago. The ready-made profiles allow an hour or more |
+| Freshness | `cacheLife({ revalidate: 60, expire: 300 })` | Nobody gets a report that we fetched more than 5 minutes ago. The ready-made profiles allow an hour or more |
+| Weather in the page | Never saved: `connection()` and `<Suspense>` around the report | Vercel kept some pages for good, and showed others from the build. Only the report is cached, by our own rule |
 | When the service is slow | Give up after 3 seconds, and ask once more | It usually answers within a second, but sometimes not at all. More tries would only add to its trouble |
 | When the service fails | `unknown` and `unavailable` are different results, and neither stops the build | A visitor knows if trying again helps, and somebody else's problem doesn't block a merge |
-| Airport pages | Six popular ones during the build, the rest at the first visit | There are thousands, and nobody needs them all |
+| Airport pages | The frame of six popular ones during the build, the rest at the first visit | There are thousands, and nobody needs them all |
 | Airport codes | One rule, `parseStation`, for the address, the proxy and the search box | Nobody has to use the search box, so every way in needs the check |
 | Small letters | `proxy.ts` redirects `/faor` to `/FAOR` | A redirect inside the page is saved with the page, and on Windows both names are the same file: an endless loop |
 | Testing | Vitest in `tests/unit`, with a fake `fetch` | Fast, and it never depends on the weather service |
