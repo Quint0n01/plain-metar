@@ -11,12 +11,12 @@ export function decodeTemperature(group: string): Temperature | null {
 
   return {
     kind: "temperature",
-    temperature: toCelcius(temperature),
-    dewPoint: toCelcius(dewPoint),
+    temperature: toCelsius(temperature),
+    dewPoint: toCelsius(dewPoint),
   };
 }
 
-function toCelcius(text: string): number {
+function toCelsius(text: string): number {
   // 0 - 0 is 0, but -0 is a different zero in JavaScript.
   return text.startsWith("M") ? 0 - Number(text.slice(1)) : Number(text);
 }
