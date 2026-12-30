@@ -22,4 +22,14 @@ describe("splitReport", () => {
   test("an empty report has no groups", () => {
     expect(splitReport("")).toEqual([]);
   });
+
+  test("keeps a distance with a space together", () => {
+    expect(splitReport("KBOS 36010KT 1 1/2SM BR")).toEqual([
+      "KBOS",
+      "36010KT",
+      "1 1/2SM",
+      "BR",
+    ]);
+    expect(splitReport("36010KT 1/2SM")).toEqual(["36010KT", "1/2SM"]);
+  });
 });

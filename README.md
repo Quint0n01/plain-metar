@@ -10,7 +10,7 @@ Airports publish their weather as one line, called a METAR: `31009KT CAVOK 23/17
 
 ## How it works
 
-- **`metar/`** is the decoder: plain TypeScript, without any framework. It reads the time, wind, temperature and pressure. What it doesn't know, it says.
+- **`metar/`** is the decoder: plain TypeScript, without any framework. It reads the time, wind, visibility, clouds, temperature and pressure. What it doesn't know, it says.
 - **`app/`** is the site, made with Next.js. It gets the reports from [aviationweather.gov](https://aviationweather.gov/data/api/), checks them with Zod, and keeps them for at most five minutes.
 - **`tests/`** has unit tests for the decoder and the decisions around it, and browser tests with a fake weather service.
 

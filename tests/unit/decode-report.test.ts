@@ -10,13 +10,16 @@ function kinds(report: string) {
 
 describe("decodeReport", () => {
   test("decodes what it knows, and keeps the rest", () => {
-    expect(kinds("METAR FAOR 291600Z 31009KT CAVOK 23/17 Q1024")).toEqual([
-      ["291600Z", "time"],
-      ["31009KT", "wind"],
-      ["CAVOK", null],
-      ["23/17", "temperature"],
-      ["Q1024", "pressure"],
-    ]);
+    expect(kinds("METAR FAOR 291600Z 31009KT CAVOK 23/17 Q1024 NOSIG")).toEqual(
+      [
+        ["291600Z", "time"],
+        ["31009KT", "wind"],
+        ["CAVOK", "clear-sky"],
+        ["23/17", "temperature"],
+        ["Q1024", "pressure"],
+        ["NOSIG", null],
+      ],
+    );
   });
 
   test("finds the airport", () => {
