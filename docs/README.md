@@ -17,11 +17,11 @@ You open `/FAOR`, and see the latest report from Johannesburg with its meaning n
 | `23/17` | 23 °C, with a dew point of 17 °C |
 | `Q1024` | Pressure of 1024 hPa |
 
-- **A decoder** for time, wind, visibility, clouds, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
+- **A decoder** for time, wind, visibility, weather, clouds, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
 - **Live reports** from airports all over the world, fetched on the server
 - **A page per airport**, and a search box to find it
 
-**Not in it yet:** rain, snow and fog, forecasts, a package on npm, a database or accounts.
+**Not in it yet:** what's going to change (`TEMPO`, `BECMG`), forecasts, a package on npm, a database or accounts.
 
 ## Overview
 
@@ -67,6 +67,7 @@ Here are the things you'll learn about in this course:
 | 5 | [Launch](05-launch.md) | Browser tests with a fake weather service, accessibility, a README and a licence, Vercel, a limit per visitor, a card on your portfolio |
 | 6 | [Codes from Your Ticket](06-airline-codes.md) | Searching by airline codes such as `JNB`, a script that makes and checks a data file, unclear data, keeping a big list on the server |
 | 7 | [Clouds and Visibility](07-clouds-and-visibility.md) | Extending a decoder safely, numbers with a secret meaning, `match` instead of `split`, `Map` and `Record`, comparing with a second source |
+| 8 | [Rain, Snow and Fog](08-rain-snow-and-fog.md) | Reading a small language with a grammar, `as const`, type guards, `Intl.ListFormat`, tests that stay green for the wrong reason |
 
 ## Decisions log
 
@@ -76,6 +77,7 @@ Here are the things you'll learn about in this course:
 | The decoder | Plain TypeScript in `metar/`, with no imports from Next.js or React | Easy to test, and it can become a package later without taking it apart |
 | Unknown groups | `null` in the data, and "Not decoded yet" on the page | A missing piece is annoying, but a wrong wind is worse. Nothing of a report is hidden |
 | Special numbers | `9999` becomes "10 km or more" in the decoder, not on the page | Nobody who uses the decoder has to know the tricks of the format |
+| Weather codes | Read piece by piece, and `null` when one piece is unknown | Anything can be combined, so a list is never complete. Half an answer looks like a whole one |
 | Clear skies | One kind with four reasons | "No clouds" from a person isn't the same as "no clouds detected" by a machine |
 | Decoded groups | A discriminated union on `kind`, and a `switch` without a `default` | Add a kind, and the compiler shows what else has to change |
 | Units | The decoder keeps the unit of the report (knots or m/s, hPa or inHg) | It says what's in the report. Converting is a choice of the page |

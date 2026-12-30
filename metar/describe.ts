@@ -1,6 +1,7 @@
 import type { ClearSky, Clouds, HiddenSky } from "@/metar/decode-clouds";
 import type { Decoded } from "@/metar/decode-group";
 import type { Visibility } from "@/metar/decode-visibility";
+import { describeWeather } from "@/metar/describe-weather";
 import type { Wind } from "@/metar/decode-wind";
 
 const compass = [
@@ -36,6 +37,8 @@ export function describeDecoded(decoded: Decoded): string {
       return describeWind(decoded);
     case "visibility":
       return describeVisibility(decoded);
+    case "weather":
+      return describeWeather(decoded);
     case "clouds":
       return describeClouds(decoded);
     case "hidden-sky":
@@ -54,6 +57,8 @@ export function describeDecoded(decoded: Decoded): string {
       return "Made by a machine, without a person looking";
     case "wind-range":
       return `Direction changes between ${compassPoint(decoded.from)} and ${compassPoint(decoded.to)}`;
+    case "no-change":
+      return "No important changes expected in the next two hours";
   }
 }
 

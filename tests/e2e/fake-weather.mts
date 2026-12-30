@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 const reports: Record<string, { name: string; rawOb: string }> = {
   FAOR: {
     name: "Johannesburg/Tambo Intl, NP, ZA",
-    rawOb: "METAR FAOR 291600Z 31009KT CAVOK 23/17 Q1024 NOSIG",
+    rawOb: "METAR FAOR 291600Z 31009KT CAVOK 23/17 Q1024 TEMPO TSRA",
   },
   ENGM: {
     name: "Oslo/Gardermoen Arpt, AK, NO",

@@ -42,6 +42,7 @@ test.each([
     "110V210",
     "Direction changes between the east (110°) and the south-west (210°)",
   ],
+  ["NOSIG", "No important changes expected in the next two hours"],
 ])("%s reads as: %s", (group, expected) => {
   const decoded = decodeGroup(group);
   expect(decoded && describeDecoded(decoded)).toBe(expected);
