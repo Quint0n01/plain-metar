@@ -22,7 +22,7 @@ test("explains what's wrong with a search", async ({ page }) => {
   await search(page, "Paris");
 
   await expect(page).toHaveURL("/");
-  await expect(page.getByText(/^An airport code has four/)).toBeVisible();
+  await expect(page.getByText(/^An airport code has three/)).toBeVisible();
 });
 
 test("an address with small letters goes to the right page", async ({
@@ -52,8 +52,11 @@ test("says so when the weather service is broken", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("recognises an airline code", async ({ page }) => {
+test("finds an airport by its airline code", async ({ page }) => {
   await search(page, "jnb");
 
-  await expect(page.getByText(/^JNB looks like an airline code/)).toBeVisible();
+  await expect(page).toHaveURL("/FAOR");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Johannesburg",
+  );
 });

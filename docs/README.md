@@ -65,6 +65,7 @@ Here are the things you'll learn about in this course:
 | 3 | [Live Data](03-live-data.md) | Fetching on the server, Zod for data from outside, results with a `status`, your own `cacheLife` times, testing without a network |
 | 4 | [The Pages](04-the-pages.md) | A dynamic route for every airport, pages made on demand, `proxy.ts` as a signpost, a search box with a Server Action, 404, loading and errors |
 | 5 | [Launch](05-launch.md) | Browser tests with a fake weather service, accessibility, a README and a licence, Vercel, a limit per visitor, a card on your portfolio |
+| 6 | [Codes from Your Ticket](06-airline-codes.md) | Searching by airline codes such as `JNB`, a script that makes and checks a data file, unclear data, keeping a big list on the server |
 
 ## Decisions log
 
@@ -84,6 +85,8 @@ Here are the things you'll learn about in this course:
 | When the service fails | `unknown` and `unavailable` are different results, and neither stops the build | A visitor knows if trying again helps, and somebody else's problem doesn't block a merge |
 | Airport pages | The frame of six popular ones during the build, the rest at the first visit | There are thousands, and nobody needs them all |
 | Airport codes | One rule, `parseStation`, for the address, the proxy and the search box | Nobody has to use the search box, so every way in needs the check |
+| Airline codes | A list in Git, made by `pnpm update:codes` from the weather service's own stations | It hardly ever changes, and it works when the service doesn't |
+| Airline codes with two airports | Left out, and known mistakes corrected by hand in the script | The weather of the wrong airport looks exactly like a right answer |
 | Small letters | `proxy.ts` redirects `/faor` to `/FAOR` | A redirect inside the page is saved with the page, and on Windows both names are the same file: an endless loop |
 | Testing | Vitest in `tests/unit`, with a fake `fetch` | Fast, and it never depends on the weather service |
 | Browser tests | Playwright, with a small fake weather service on port 3101 | The real weather changes every hour, and you can't ask the real service to break |

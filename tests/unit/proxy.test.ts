@@ -7,10 +7,14 @@ function redirectOf(path: string) {
   return response?.headers.get("location");
 }
 
-test("sends small letters to the right address", () => {
-  expect(redirectOf("/egll")).toBe("https://example.com/EGLL");
+test.each([
+  ["/egll", "/EGLL"],
+  ["/lhr", "/EGLL"],
+  ["/LHR", "/EGLL"],
+])("sends %s to %s", (path, expected) => {
+  expect(redirectOf(path)).toBe(`https://example.com${expected}`);
 });
 
-test.each(["/", "/EGLL", "/favicon.ico"])("leaves %s alone", (path) => {
+test.each(["/", "/EGLL", "/ZZZ", "/icon.svg"])("leaves %s alone", (path) => {
   expect(redirectOf(path)).toBeUndefined();
 });

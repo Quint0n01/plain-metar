@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "update:codes": "node scripts/update-airline-codes.mts"
   },
   "engines": {
     "node": "24.x"
