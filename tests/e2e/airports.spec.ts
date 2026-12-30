@@ -60,3 +60,19 @@ test("finds an airport by its airline code", async ({ page }) => {
     "Johannesburg",
   );
 });
+
+test("shows what's going to change apart from the weather now", async ({
+  page,
+}) => {
+  await page.goto("/FAOR");
+
+  const section = (name: string | RegExp) =>
+    page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { level: 2, name }) });
+
+  await expect(section("Now")).toContainText("Scattered clouds");
+  await expect(section("Now")).not.toContainText("Thunderstorm");
+  await expect(section(/^At times/)).toContainText("Thunderstorm with rain");
+  await expect(section("Remarks")).toContainText("TEST");
+});

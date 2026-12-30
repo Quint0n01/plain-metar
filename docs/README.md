@@ -17,11 +17,11 @@ You open `/FAOR`, and see the latest report from Johannesburg with its meaning n
 | `23/17` | 23 °C, with a dew point of 17 °C |
 | `Q1024` | Pressure of 1024 hPa |
 
-- **A decoder** for time, wind, visibility, weather, clouds, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
+- **A decoder** for time, wind, visibility, weather, clouds, temperature and pressure, and what's going to change in the next two hours. What it doesn't know, it says: "Not decoded yet"
 - **Live reports** from airports all over the world, fetched on the server
 - **A page per airport**, and a search box to find it
 
-**Not in it yet:** what's going to change (`TEMPO`, `BECMG`), forecasts, a package on npm, a database or accounts.
+**Not in it yet:** forecasts for a whole day (TAF), remarks, a map, a package on npm, a database or accounts.
 
 ## Overview
 
@@ -68,6 +68,7 @@ Here are the things you'll learn about in this course:
 | 6 | [Codes from Your Ticket](06-airline-codes.md) | Searching by airline codes such as `JNB`, a script that makes and checks a data file, unclear data, keeping a big list on the server |
 | 7 | [Clouds and Visibility](07-clouds-and-visibility.md) | Extending a decoder safely, numbers with a secret meaning, `match` instead of `split`, `Map` and `Record`, comparing with a second source |
 | 8 | [Rain, Snow and Fog](08-rain-snow-and-fog.md) | Reading a small language with a grammar, `as const`, type guards, `Intl.ListFormat`, tests that stay green for the wrong reason |
+| 9 | [What's Going to Change](09-coming-changes.md) | Changing the shape of your data, errors as a to-do list, filling lists while you read, splitting a component |
 
 ## Decisions log
 
@@ -81,7 +82,8 @@ Here are the things you'll learn about in this course:
 | Clear skies | One kind with four reasons | "No clouds" from a person isn't the same as "no clouds detected" by a machine |
 | Decoded groups | A discriminated union on `kind`, and a `switch` without a `default` | Add a kind, and the compiler shows what else has to change |
 | Units | The decoder keeps the unit of the report (knots or m/s, hPa or inHg) | It says what's in the report. Converting is a choice of the page |
-| After `TEMPO`, `BECMG` and `RMK` | Stop decoding | From there, it isn't about the weather right now |
+| After `TEMPO` and `BECMG` | Decoded, but apart from the weather now | A storm that may come should never look like a storm that's there |
+| After `RMK` | Shown together, and not decoded | In remarks, words can mean anything |
 | Indexes | `noUncheckedIndexedAccess` | You never know how many groups a report has |
 | Source of the reports | `aviationweather.gov`, without a key | Public, worldwide, and it gives the original text. At most 100 requests per minute |
 | Freshness | `cacheLife({ revalidate: 60, expire: 300 })` | Nobody gets a report that we fetched more than 5 minutes ago. The ready-made profiles allow an hour or more |
