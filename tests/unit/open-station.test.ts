@@ -14,8 +14,8 @@ function search(text: string) {
   return openStation({ text: "", error: null }, formData);
 }
 
-test("opens the page of an airport", async () => {
-  await search(" faor ");
+test.each([" faor ", "jnb"])("opens the page of %j", async (text) => {
+  await search(text);
 
   expect(redirect).toHaveBeenCalledWith("/FAOR");
 });
@@ -25,17 +25,12 @@ test("explains what's wrong, and keeps what was typed", async () => {
 
   expect(redirect).not.toHaveBeenCalled();
   expect(state.text).toBe("Paris");
-  expect(state.error).toContain("four characters");
+  expect(state.error).toContain("three or four characters");
 });
 
-test("recognises the airline code on a ticket", async () => {
-  const state = await search(" jnb ");
+test("says so when it doesn't know an airline code", async () => {
+  const state = await search("zzz");
 
   expect(redirect).not.toHaveBeenCalled();
-  expect(state.error).toMatch(/^JNB looks like an airline code/);
-});
-
-test("doesn't call everything an airline code", async () => {
-  expect((await search("1a")).error).toContain("four characters, such as");
-  expect((await search("1a")).error).not.toContain("airline");
+  expect(state.error).toContain("with the code ZZZ");
 });

@@ -19,7 +19,7 @@ export function StationSearch() {
           id="station"
           name="station"
           defaultValue={state.text}
-          placeholder="FAOR"
+          placeholder="FAOR or JNB"
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}

@@ -1,9 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { parseStation } from "@/metar/parse-station";
+import { findAirport } from "@/app/lib/find-airport";
 
 export function proxy(request: NextRequest) {
   const text = request.nextUrl.pathname.slice(1);
-  const station = parseStation(text);
+  const station = findAirport(text);
 
   if (station && station !== text) {
     return NextResponse.redirect(new URL(`/${station}`, request.url));
