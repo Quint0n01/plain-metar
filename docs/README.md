@@ -17,11 +17,11 @@ You open `/FAOR`, and see the latest report from Johannesburg with its meaning n
 | `23/17` | 23 °C, with a dew point of 17 °C |
 | `Q1024` | Pressure of 1024 hPa |
 
-- **A decoder** for time, wind, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
+- **A decoder** for time, wind, visibility, clouds, temperature and pressure. What it doesn't know, it says: "Not decoded yet"
 - **Live reports** from airports all over the world, fetched on the server
 - **A page per airport**, and a search box to find it
 
-**Not in the first version:** clouds, visibility, forecasts, a package on npm, a database or accounts.
+**Not in it yet:** rain, snow and fog, forecasts, a package on npm, a database or accounts.
 
 ## Overview
 
@@ -66,6 +66,7 @@ Here are the things you'll learn about in this course:
 | 4 | [The Pages](04-the-pages.md) | A dynamic route for every airport, pages made on demand, `proxy.ts` as a signpost, a search box with a Server Action, 404, loading and errors |
 | 5 | [Launch](05-launch.md) | Browser tests with a fake weather service, accessibility, a README and a licence, Vercel, a limit per visitor, a card on your portfolio |
 | 6 | [Codes from Your Ticket](06-airline-codes.md) | Searching by airline codes such as `JNB`, a script that makes and checks a data file, unclear data, keeping a big list on the server |
+| 7 | [Clouds and Visibility](07-clouds-and-visibility.md) | Extending a decoder safely, numbers with a secret meaning, `match` instead of `split`, `Map` and `Record`, comparing with a second source |
 
 ## Decisions log
 
@@ -74,6 +75,8 @@ Here are the things you'll learn about in this course:
 | Framework | Next.js 16, App Router, Cache Components on from the start | The weather service can't be called from a browser, so we need a server. Every part of a page gets a freshness that we chose |
 | The decoder | Plain TypeScript in `metar/`, with no imports from Next.js or React | Easy to test, and it can become a package later without taking it apart |
 | Unknown groups | `null` in the data, and "Not decoded yet" on the page | A missing piece is annoying, but a wrong wind is worse. Nothing of a report is hidden |
+| Special numbers | `9999` becomes "10 km or more" in the decoder, not on the page | Nobody who uses the decoder has to know the tricks of the format |
+| Clear skies | One kind with four reasons | "No clouds" from a person isn't the same as "no clouds detected" by a machine |
 | Decoded groups | A discriminated union on `kind`, and a `switch` without a `default` | Add a kind, and the compiler shows what else has to change |
 | Units | The decoder keeps the unit of the report (knots or m/s, hPa or inHg) | It says what's in the report. Converting is a choice of the page |
 | After `TEMPO`, `BECMG` and `RMK` | Stop decoding | From there, it isn't about the weather right now |
