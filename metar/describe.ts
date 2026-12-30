@@ -3,6 +3,7 @@ import type { Decoded } from "@/metar/decode-group";
 import type { Visibility } from "@/metar/decode-visibility";
 import { describeWeather } from "@/metar/describe-weather";
 import type { Wind } from "@/metar/decode-wind";
+import type { ChangeTime } from "@/metar/decode-change-time";
 
 const compass = [
   "north",
@@ -30,6 +31,12 @@ const clearSkies: Record<ClearSky["reason"], string> = {
   undetected: "No clouds detected",
 };
 
+const changeTimes: Record<ChangeTime["when"], string> = {
+  from: "From",
+  by: "No later than",
+  at: "At",
+};
+
 /** A decoded group as a sentence. */
 export function describeDecoded(decoded: Decoded): string {
   switch (decoded.kind) {
@@ -39,6 +46,10 @@ export function describeDecoded(decoded: Decoded): string {
       return describeVisibility(decoded);
     case "weather":
       return describeWeather(decoded);
+    case "weather-ends":
+      return "No more rain, snow, fog or other important weather";
+    case "change-time":
+      return `${changeTimes[decoded.when]} ${twoDigits(decoded.hour)}:${twoDigits(decoded.minute)} UTC`;
     case "clouds":
       return describeClouds(decoded);
     case "hidden-sky":

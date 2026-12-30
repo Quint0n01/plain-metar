@@ -16,6 +16,11 @@ import { decodeWeather, type Weather } from "@/metar/decode-weather";
 import { decodeWind, type Wind } from "@/metar/decode-wind";
 import { decodeWindRange, type WindRange } from "@/metar/decode-wind-range";
 import { decodeNoChange, type NoChange } from "@/metar/decode-no-change";
+import { type ChangeTime, decodeChangeTime } from "@/metar/decode-change-time";
+import {
+  decodeWeatherEnds,
+  type WeatherEnds,
+} from "@/metar/decode-weather-ends";
 
 export type Decoded =
   | Time
@@ -24,6 +29,8 @@ export type Decoded =
   | WindRange
   | Visibility
   | Weather
+  | WeatherEnds
+  | ChangeTime
   | Clouds
   | HiddenSky
   | ClearSky
@@ -40,6 +47,8 @@ export function decodeGroup(group: string): Decoded | null {
     decodeWindRange(group) ??
     decodeVisibility(group) ??
     decodeWeather(group) ??
+    decodeWeatherEnds(group) ??
+    decodeChangeTime(group) ??
     decodeClouds(group) ??
     decodeTemperature(group) ??
     decodePressure(group) ??
